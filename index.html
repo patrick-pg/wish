@@ -272,7 +272,7 @@ const list=fresh=>{const k=page(),B=$('#book');if(!k){if(!B.hidden){B.hidden=tru
  if(!W.length)el('p','none',!ready?'':k==='done'?'還沒有實現的願望':'樹上還沒有願望',o);
  for(const w of W){const li=el('li','',null,o),a=el('div','lead',null,li),b=el('div','mid',null,li);if(k==='done')orange(E('svg',{viewBox:'-44 -44 88 88','aria-hidden':'true'},a),26,{open:1});else{el('b','',w.v.length,a);el('span','','票',a)}
   if(k==='rank'){const t=el('button','dish',w.d,b);t.type='button';t.onclick=()=>{leave();pg=Math.floor(w.s/10);setTimeout(()=>{render();open(w.i)},60)}}else el('b','dish',w.d,b);
-  el('span','',k==='done'?`${nm(w.u)} 許願，${day(w.o)} 實現`:`${nm(w.u)} 許願`,b);
+  const by=el('span','',`${nm(w.u)} 許願`,b);if(k==='done'){by.append('，');el('i','',`${day(w.o)} 實現`,by)}
   if(k==='rank'){const t=el('button',voted(w)?'':'pri',voted(w)?'收回一票':'我也想吃',li);t.type='button';t.dataset.f='v'+w.i;t.onclick=()=>vote(byId(w.i)||w)}
   else if(can(w)){const t=el('button','','還沒吃到',li);t.type='button';t.dataset.f='u'+w.i;t.onclick=async()=>{try{await act('done',{i:w.i,on:0});status(`${w.d}掛回樹上`)}catch(e){tell(e);poll()}}}if(w.v.length)who(el('div','vs',null,li),'投票：',w)}
  if(keep){const f=o.querySelector(`[data-f="${keep}"]`);if(f)f.focus({preventScroll:true})}};
